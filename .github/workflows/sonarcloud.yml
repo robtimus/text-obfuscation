@@ -44,11 +44,11 @@ jobs:
       - name: Create Sonar properties
         run: |
           echo "sonar.organization=robtimus-github" > sonar-project.properties
-          echo "sonar.projectKey=robtimus:`jq -r .name package.json`" >> sonar-project.properties
-          echo "sonar.projectDescription=`jq -r .description package.json`" >> sonar-project.properties
-          echo "sonar.links.homepage=`jq -r .homepage package.json`" >> sonar-project.properties
-          echo "sonar.links.issue=`jq -r .bugs.url package.json`" >> sonar-project.properties
-          echo "sonar.links.scm=`jq -r .repository.url package.json | sed 's/git+//'`" >> sonar-project.properties
+          echo "sonar.projectKey=robtimus:$(jq -r .name package.json)" >> sonar-project.properties
+          echo "sonar.projectDescription=$(jq -r .description package.json)" >> sonar-project.properties
+          echo "sonar.links.homepage=$(jq -r .homepage package.json)" >> sonar-project.properties
+          echo "sonar.links.issue=$(jq -r .bugs.url package.json)" >> sonar-project.properties
+          echo "sonar.links.scm=$(jq -r .repository.url package.json | sed 's/git+//')" >> sonar-project.properties
           echo "sonar.sources=src" >> sonar-project.properties
           echo "sonar.tests=test" >> sonar-project.properties
           echo "sonar.javascript.lcov.reportPaths=./coverage/lcov.info" >> sonar-project.properties
